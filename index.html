@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Turnos - Salud</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <span class="icon">🏥</span>
+                <h1>Gestión de Turnos</h1>
+            </div>
+        </header>
+
+        <main>
+            <section class="calendar-section">
+                <div class="card calendar-card">
+                    <div class="calendar-header">
+                        <button id="prevMonth" class="nav-btn">&lt;</button>
+                        <h2 id="currentMonthYear">Mayo 2026</h2>
+                        <button id="nextMonth" class="nav-btn">&gt;</button>
+                    </div>
+                    <div class="calendar-grid-header">
+                        <span>Dom</span><span>Lun</span><span>Mar</span><span>Mie</span><span>Jue</span><span>Vie</span><span>Sab</span>
+                    </div>
+                    <div id="calendarDays" class="calendar-grid">
+                        <!-- Days will be injected here -->
+                    </div>
+                </div>
+            </section>
+
+            <section id="timeSlotsSection" class="slots-section hidden">
+                <div class="card">
+                    <h3>Horarios disponibles para el <span id="selectedDateText">--/--</span></h3>
+                    <div id="timeSlotsGrid" class="slots-grid">
+                        <!-- Slots will be injected here -->
+                    </div>
+                </div>
+            </section>
+
+            <section id="bookingFormSection" class="form-section hidden">
+                <div class="card">
+                    <h3>Completar Reserva</h3>
+                    <form id="bookingForm">
+                        <div class="input-group">
+                            <label for="userName">Nombre Completo</label>
+                            <input type="text" id="userName" required placeholder="Ej: Juan Pérez">
+                        </div>
+                        <div class="input-group">
+                            <label for="userPhone">Teléfono / WhatsApp</label>
+                            <input type="tel" id="userPhone" required placeholder="Ej: +54 9 ...">
+                        </div>
+                        <div class="booking-summary">
+                            <p><strong>Fecha:</strong> <span id="summaryDate">--</span></p>
+                            <p><strong>Hora:</strong> <span id="summaryTime">--</span></p>
+                        </div>
+                        <button type="submit" id="confirmBooking" class="primary-btn">Agendar Turno</button>
+                    </form>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Sistema de Salud - Todos los derechos reservados</p>
+        </footer>
+    </div>
+
+    <!-- Modal for Success -->
+    <div id="successModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="success-icon">✓</div>
+            <h2>¡Turno Agendado!</h2>
+            <p>Se ha enviado un comprobante a tu WhatsApp.</p>
+            <button id="closeModal" class="primary-btn">Entendido</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
